@@ -22,6 +22,8 @@ def main() -> None:
     assert text and not text.isspace()
     assert "\n" not in text and "\r" not in text, "entry must be one line"
     assert all(ord(ch) >= 32 for ch in text), "no control chars"
+    assert "  " not in text, "no double spaces — every word sets up the laugh"
+    assert text.endswith("."), "entry ends on its punch"
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
